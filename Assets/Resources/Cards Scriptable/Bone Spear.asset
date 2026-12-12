@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8982e496f6643a7c8926816d4e6453f, type: 3}
+  m_Name: Bone Spear
+  m_EditorClassIdentifier: 
+  sprite: {fileID: 1785195244, guid: c9d30d79547fa0714bfdd6431c3a67ce, type: 3}
+  Template: {fileID: -124604283, guid: 5ef06b1607009aa0eb4fa15a68df1b5f, type: 3}
+  Name: Bone Spear
+  description: Wood
+  Type: Equipt
+  Type2: Spear

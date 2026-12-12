@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8982e496f6643a7c8926816d4e6453f, type: 3}
+  m_Name: "Upgrade Building"
+  m_EditorClassIdentifier: 
+  sprite: {fileID: 0}
+  Template: {fileID: -2085585788, guid: 5ef06b1607009aa0eb4fa15a68df1b5f, type: 3}
+  Name: "Upgrade Building"
+  description: "Ekipmanları en fazla 3 kez güçlendirir. Tarif: 4 taş duvar + 1 zanaat masası. Geliştirme: 1 odun = +0.09 hasar; 1 taş = +10 dayanıklılık; 1 bakır = +0.2 hasar ve +25 dayanıklılık."
+  Type: "Building"
+  Type2: ""

@@ -1,0 +1,71 @@
+# Modular A* Pathfinding System
+
+Thank you for downloading the Modular A* Pathfinding System! 
+
+This package provides a highly optimized, component-based A* (A-Star) pathfinding solution for Unity. Whether you are building an RTS game with multiple unit selections or an action game with dynamic chasing enemies, this system is designed to be easily integrated, highly performant, and perfectly modular.
+
+---
+
+## 🌟 Key Features
+
+*   **Min-Heap Optimization:** The core algorithm uses a Binary Min-Heap data structure, reducing node search times to O(1). This allows you to calculate paths for dozens of agents simultaneously without frame drops.
+*   **Component-Based Architecture:** Movement logic ("Legs") and Decision logic ("Brains") are completely separated. This prevents spaghetti code and makes it incredibly easy to add custom behaviors.
+*   **RTS-Style Marquee Selection:** Includes a ready-to-use Mouse Controller that supports drag-and-drop box selection (Marquee), 3D-to-2D UI projection, and shift-click multi-selection.
+*   **Input Agnostic:** The selection script automatically detects and seamlessly works with both Unity's Legacy Input Manager and the New Input System via preprocessor directives. No errors, no forced package dependencies.
+*   **Smooth Movement:** Agents utilize `Quaternion.RotateTowards` for realistic, physics-friendly rotations instead of snapping instantly to target paths.
+
+---
+
+## 📁 Folder Structure
+
+*   `Assets/pathFinding/`
+    *   **`Materials/`**: Contains basic materials for the demo scene (Ground, Obstacles, Agents).
+    *   **`Prefab/`**: Ready-to-use prefabs including the Agent, Obstacle, and Pathfinding Manager.
+    *   **`Scenes/`**: Contains the `DemoScene`. Open this first to see the system in action!
+    *   **`Scripts/`**: All C# scripts, properly isolated under the `CustomPathfinding` namespace.
+
+---
+
+## 🚀 Quick Start Guide
+
+Follow these steps to integrate the pathfinding system into your own scene:
+
+### 1. Setting Up the World (The Grid)
+1. Create a new Empty GameObject and name it `AStarManager`.
+2. Attach the **`GridManager`** and **`Pathfinding`** scripts to it.
+3. In the Unity Editor, create a new Layer (e.g., `Obstacle`) and assign it to your wall/obstacle objects.
+4. On the `GridManager` component, set the **Unwalkable Mask** to your obstacle layer.
+5. Adjust the **Grid World Size** to cover your playable area. (Turn on Gizmos to see the grid visually).
+
+### 2. Setting Up an Agent
+Our system uses a "Lego-like" architecture. An agent needs "Legs" to walk and a "Brain" to know where to go.
+1. Select your character GameObject.
+2. Attach the **`MovementController`** script (These are the legs). Adjust the `Move Speed` and `Turn Speed`.
+3. Attach a Brain script:
+    * Use **`PlayerCommandBrain`** if this is a player-controlled unit.
+    * Use **`ChaserBrain`** if this is an enemy that needs to follow a moving target. (Assign the target in the inspector).
+
+### 3. Setting Up the RTS Mouse Controller
+1. Add the **`MouseController`** script to any manager object in your scene.
+2. Assign the **Ground Layer** and **Agent Layer** in the inspector.
+3. **UI Selection Box:** 
+    * Create a UI Canvas and add an Image (make it semi-transparent green). 
+    * Set the Image's RectTransform Anchor to **Middle-Center** and Pivot to **(0.5, 0.5)**.
+    * Drag this Image into the `Selection Box UI` slot on the MouseController.
+    * Drag the root Canvas into the `Parent Canvas` slot.
+
+---
+
+## 🧠 Architecture Overview (Advanced)
+
+To extend the system, simply write a new "Brain" script. 
+The `MovementController.cs` has a public method called `SetPath(List<Node> newPath)`. As long as your custom script calculates a path using `pathfinding.FindPath()`, you can pass it to the `MovementController` and the agent will smoothly follow it without needing any changes to the movement logic.
+
+---
+
+## 🤝 Support & Contact
+
+If you have any questions, encounter a bug, or want to suggest a new feature, please feel free to reach out!
+
+**Email:** [Your Email Address Here]
+**Documentation Version:** 1.0.0
